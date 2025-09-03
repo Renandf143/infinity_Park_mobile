@@ -1,0 +1,642 @@
+#:kivy 2.0.0
+
+<SubmenuAdminScreen>:
+    name: "submenu_admin"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header com logo
+        MDCard:
+            size_hint_y: None
+            height: dp(120)
+            elevation: 0
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            radius: [0, 0, 0, 0]
+            
+            MDBoxLayout:
+                orientation: "horizontal"
+                padding: [dp(20), dp(20), dp(20), dp(20)]
+                spacing: dp(15)
+                
+                # Logo do parque
+                FitImage:
+                    source: "assets/imagens/logoPark/logotipo do Parque.png"
+                    size_hint_x: None
+                    width: dp(60)
+                    radius: [30, 30, 30, 30]
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    
+                    MDLabel:
+                        text: "Criar Novo Item"
+                        font_size: dp(24)
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        size_hint_y: None
+                        height: dp(35)
+                    
+                    MDLabel:
+                        text: "Selecione o tipo de item que deseja criar"
+                        font_size: dp(14)
+                        theme_text_color: "Custom"
+                        text_color: [0.9, 0.9, 0.9, 1]
+                        size_hint_y: None
+                        height: dp(20)
+                
+                MDIconButton:
+                    icon: "help-circle"
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_x: None
+                    width: dp(40)
+        
+        # Conteúdo principal
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(20), dp(20), dp(20), dp(20)]
+                spacing: dp(12)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDBoxLayout:
+                    id: container_opcoes
+                    orientation: "vertical"
+                    spacing: dp(12)
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        # Navegação inferior
+        MDCard:
+            size_hint_y: None
+            height: dp(70)
+            elevation: 8
+            radius: [0, 0, 0, 0]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            
+            MDBoxLayout:
+                orientation: "horizontal"
+                padding: [dp(10), dp(10), dp(10), dp(10)]
+                
+                MDIconButton:
+                    icon: "home"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                    on_release: root.voltar_dashboard()
+                
+                MDIconButton:
+                    icon: "magnify"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                
+                MDIconButton:
+                    icon: "plus-circle"
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    md_bg_color: [1, 0.6, 0.2, 1]
+                    size_hint: None, None
+                    size: dp(50), dp(50)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                
+                MDIconButton:
+                    icon: "bell"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                
+                MDIconButton:
+                    icon: "account"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+
+<AdicionarAtracaoScreen>:
+    name: "adicionar_atracao"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Adicionar Nova Atração"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.cancelar_criacao()]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(20), dp(20), dp(20), dp(20)]
+                spacing: dp(20)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Nome da Atração
+                MDCard:
+                    size_hint_y: None
+                    height: dp(80)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(5)
+                        
+                        MDLabel:
+                            text: "Nome da Atração:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        MDTextField:
+                            id: campo_nome
+                            hint_text: "Digite o nome da atração"
+                            size_hint_y: None
+                            height: dp(40)
+                            mode: "rectangle"
+                
+                # Descrição
+                MDCard:
+                    size_hint_y: None
+                    height: dp(120)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(5)
+                        
+                        MDLabel:
+                            text: "Descrição:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        MDTextField:
+                            id: campo_descricao
+                            hint_text: "Descreva a atração"
+                            multiline: True
+                            size_hint_y: None
+                            height: dp(80)
+                            mode: "rectangle"
+                
+                # Tipo de Atração
+                MDCard:
+                    size_hint_y: None
+                    height: dp(80)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(5)
+                        
+                        MDLabel:
+                            text: "Tipo de Atração:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        MDRaisedButton:
+                            id: dropdown_tipo
+                            text: "Selecione o tipo"
+                            md_bg_color: [0.9, 0.9, 0.9, 1]
+                            theme_text_color: "Custom"
+                            text_color: [0.5, 0.5, 0.5, 1]
+                            size_hint_y: None
+                            height: dp(40)
+                            on_release: root.selecionar_tipo_atracao()
+                
+                # Restrições
+                MDCard:
+                    size_hint_y: None
+                    height: dp(120)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(8)
+                        
+                        MDLabel:
+                            text: "Restrições"
+                            font_size: dp(16)
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(25)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(15)
+                            size_hint_y: None
+                            height: dp(40)
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Altura Mínima (cm):"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(15)
+                                
+                                MDTextField:
+                                    id: campo_altura_min
+                                    hint_text: "Ex: 120"
+                                    size_hint_y: None
+                                    height: dp(25)
+                                    mode: "rectangle"
+                            
+                            MDLabel:
+                                text: "cm"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(30)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(15)
+                            size_hint_y: None
+                            height: dp(40)
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Idade Mínima:"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(15)
+                                
+                                MDTextField:
+                                    id: campo_idade_min
+                                    hint_text: "Ex: 12"
+                                    size_hint_y: None
+                                    height: dp(25)
+                                    mode: "rectangle"
+                            
+                            MDLabel:
+                                text: "anos"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(40)
+                
+                # Nível de Emoção
+                MDCard:
+                    size_hint_y: None
+                    height: dp(100)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(8)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(25)
+                            
+                            MDLabel:
+                                text: "Nível de Emoção:"
+                                font_size: dp(14)
+                                theme_text_color: "Primary"
+                            
+                            MDLabel:
+                                id: label_nivel_emocao
+                                text: "Moderado"
+                                font_size: dp(14)
+                                theme_text_color: "Custom"
+                                text_color: [0.13, 0.45, 0.85, 1]
+                                size_hint_x: None
+                                width: dp(80)
+                                halign: "right"
+                        
+                        MDSlider:
+                            id: slider_emocao
+                            min: 1
+                            max: 5
+                            value: 3
+                            step: 1
+                            size_hint_y: None
+                            height: dp(40)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(15)
+                            
+                            MDLabel:
+                                text: "Baixo"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(40)
+                            
+                            Widget:
+                            
+                            MDLabel:
+                                text: "Extremo"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(50)
+                                halign: "right"
+                
+                # Horário de Funcionamento
+                MDCard:
+                    size_hint_y: None
+                    height: dp(100)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(8)
+                        
+                        MDLabel:
+                            text: "Horário de Funcionamento Padrão:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(15)
+                            size_hint_y: None
+                            height: dp(50)
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Abertura"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(15)
+                                
+                                MDTextField:
+                                    id: campo_horario_abertura
+                                    text: "09:00"
+                                    size_hint_y: None
+                                    height: dp(30)
+                                    mode: "rectangle"
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Fechamento"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(15)
+                                
+                                MDTextField:
+                                    id: campo_horario_fechamento
+                                    text: "18:00"
+                                    size_hint_y: None
+                                    height: dp(30)
+                                    mode: "rectangle"
+                
+                # Status Inicial
+                MDCard:
+                    size_hint_y: None
+                    height: dp(80)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: [dp(15), dp(15), dp(15), dp(15)]
+                        spacing: dp(15)
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            
+                            MDLabel:
+                                text: "Status Inicial:"
+                                font_size: dp(14)
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDLabel:
+                                text: "Disponível para visitantes"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                        
+                        MDSwitch:
+                            id: switch_status
+                            active: True
+                            size_hint_x: None
+                            width: dp(60)
+                
+                # Imagens e Vídeos
+                MDCard:
+                    size_hint_y: None
+                    height: dp(150)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(8)
+                        
+                        MDLabel:
+                            text: "Imagens e Vídeos:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(10)
+                            size_hint_y: None
+                            height: dp(80)
+                            
+                            # Placeholder para imagem
+                            MDCard:
+                                size_hint_x: None
+                                width: dp(80)
+                                md_bg_color: [0.2, 0.2, 0.2, 1]
+                                radius: [8, 8, 8, 8]
+                                
+                                MDIcon:
+                                    icon: "image"
+                                    font_size: dp(40)
+                                    theme_text_color: "Custom"
+                                    text_color: [0.7, 0.7, 0.7, 1]
+                                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                spacing: dp(5)
+                                
+                                MDRaisedButton:
+                                    text: "+ Adicionar Mídia"
+                                    md_bg_color: [0.13, 0.45, 0.85, 1]
+                                    theme_text_color: "Custom"
+                                    text_color: [1, 1, 1, 1]
+                                    size_hint_y: None
+                                    height: dp(35)
+                                    on_release: root.adicionar_imagem()
+                                
+                                MDLabel:
+                                    text: "Formatos: JPG, PNG ou MP4. Máximo: 5MB"
+                                    font_size: dp(10)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(15)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(10)
+                            size_hint_y: None
+                            height: dp(35)
+                            
+                            MDIconButton:
+                                icon: "plus"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                theme_text_color: "Custom"
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: None
+                                width: dp(40)
+                                on_release: root.adicionar_imagem()
+                            
+                            MDIconButton:
+                                icon: "plus"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                theme_text_color: "Custom"
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: None
+                                width: dp(40)
+                                on_release: root.adicionar_video()
+                
+                # Localização no Mapa
+                MDCard:
+                    size_hint_y: None
+                    height: dp(200)
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(8)
+                        
+                        MDLabel:
+                            text: "Localização no Mapa:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(20)
+                        
+                        # Mapa simulado
+                        MDCard:
+                            md_bg_color: [0.8, 0.9, 0.8, 1]
+                            radius: [8, 8, 8, 8]
+                            size_hint_y: None
+                            height: dp(100)
+                            on_release: root.selecionar_localizacao_mapa()
+                            
+                            FitImage:
+                                source: "assets/imagens/imagem_mapa/imagem_mapa.457Z.png"
+                                radius: [8, 8, 8, 8]
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(10)
+                            size_hint_y: None
+                            height: dp(40)
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Latitude"
+                                    font_size: dp(10)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(12)
+                                
+                                MDTextField:
+                                    id: campo_latitude
+                                    hint_text: "Ex: -23.5505"
+                                    size_hint_y: None
+                                    height: dp(25)
+                                    mode: "rectangle"
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                
+                                MDLabel:
+                                    text: "Longitude"
+                                    font_size: dp(10)
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: dp(12)
+                                
+                                MDTextField:
+                                    id: campo_longitude
+                                    hint_text: "Ex: -46.6333"
+                                    size_hint_y: None
+                                    height: dp(25)
+                                    mode: "rectangle"
+                
+                # Botões de ação
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    spacing: dp(15)
+                    size_hint_y: None
+                    height: dp(50)
+                    
+                    MDRaisedButton:
+                        text: "Cancelar"
+                        md_bg_color: [0.7, 0.7, 0.7, 1]
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        size_hint_x: 0.4
+                        on_release: root.cancelar_criacao()
+                    
+                    MDRaisedButton:
+                        text: "Criar Atração"
+                        md_bg_color: [0.13, 0.45, 0.85, 1]
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        size_hint_x: 0.6
+                        on_release: root.salvar_atracao()

@@ -1,0 +1,685 @@
+#:kivy 2.0.0
+
+<GerenciarIngressosScreen>:
+    name: "gerenciar_ingressos"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Gerenciar Ingressos"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.voltar_dashboard()]]
+            right_action_items: [["plus", lambda x: None]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Estatísticas rápidas
+                MDGridLayout:
+                    cols: 3
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(100)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Total Vendido"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                text: "1,234"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Este mês"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Receita"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                text: "R$ 89,5k"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Este mês"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Tipos Ativos"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                text: "4"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Disponíveis"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                
+                # Lista de ingressos
+                MDBoxLayout:
+                    id: container_ingressos
+                    orientation: "vertical"
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+<GerenciarUsuariosScreen>:
+    name: "gerenciar_usuarios"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Gerenciar Usuários"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.voltar_dashboard()]]
+            right_action_items: [["account-plus", lambda x: None]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Estatísticas de usuários
+                MDGridLayout:
+                    cols: 3
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(100)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Total Usuários"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                id: total_usuarios
+                                text: "0"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Cadastrados"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Novos Hoje"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                id: novos_hoje
+                                text: "0"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Cadastros"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(10), dp(10), dp(10), dp(10)]
+                            
+                            MDLabel:
+                                text: "Esta Semana"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            MDLabel:
+                                id: novos_semana
+                                text: "0"
+                                font_size: dp(20)
+                                bold: True
+                                theme_text_color: "Custom"
+                                text_color: [0.13, 0.45, 0.85, 1]
+                                size_hint_y: None
+                                height: dp(25)
+                            
+                            MDLabel:
+                                text: "Novos"
+                                font_size: dp(10)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(12)
+                
+                # Filtros e busca
+                MDCard:
+                    size_hint_y: None
+                    height: dp(60)
+                    elevation: 1
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(10)
+                        
+                        MDTextField:
+                            hint_text: "Buscar usuário..."
+                            icon_left: "magnify"
+                            size_hint_y: None
+                            height: dp(40)
+                            mode: "rectangle"
+                        
+                        MDIconButton:
+                            icon: "filter"
+                            theme_text_color: "Custom"
+                            text_color: [0.13, 0.45, 0.85, 1]
+                            size_hint_x: None
+                            width: dp(40)
+                
+                # Lista de usuários
+                MDBoxLayout:
+                    id: container_usuarios
+                    orientation: "vertical"
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+<ConfiguracoesScreen>:
+    name: "configuracoes"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Configurações"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.voltar_dashboard()]]
+            right_action_items: [["content-save", lambda x: None]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Informações do sistema
+                MDCard:
+                    size_hint_y: None
+                    height: dp(120)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(15), dp(20), dp(15)]
+                        spacing: dp(8)
+                        
+                        MDLabel:
+                            text: "Informações do Sistema"
+                            font_size: dp(16)
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(25)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(20)
+                            
+                            MDLabel:
+                                text: "Versão:"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(80)
+                            
+                            MDLabel:
+                                text: "1.0.0"
+                                font_size: dp(12)
+                                theme_text_color: "Primary"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(20)
+                            
+                            MDLabel:
+                                text: "Última atualização:"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(120)
+                            
+                            MDLabel:
+                                text: "28/08/2025"
+                                font_size: dp(12)
+                                theme_text_color: "Primary"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(20)
+                            
+                            MDLabel:
+                                text: "Status:"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_x: None
+                                width: dp(80)
+                            
+                            MDLabel:
+                                text: "Online"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                
+                # Configurações
+                MDBoxLayout:
+                    id: container_configuracoes
+                    orientation: "vertical"
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+<RelatoriosScreen>:
+    name: "relatorios"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Relatórios e Analytics"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.voltar_dashboard()]]
+            right_action_items: [["download", lambda x: None]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Filtros de período
+                MDCard:
+                    size_hint_y: None
+                    height: dp(60)
+                    elevation: 1
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: [dp(15), dp(10), dp(15), dp(10)]
+                        spacing: dp(10)
+                        
+                        MDLabel:
+                            text: "Período:"
+                            font_size: dp(14)
+                            theme_text_color: "Primary"
+                            size_hint_x: None
+                            width: dp(60)
+                        
+                        MDRaisedButton:
+                            text: "Hoje"
+                            md_bg_color: [0.9, 0.9, 0.9, 1]
+                            theme_text_color: "Custom"
+                            text_color: [0.5, 0.5, 0.5, 1]
+                            size_hint_x: None
+                            width: dp(70)
+                            size_hint_y: None
+                            height: dp(35)
+                        
+                        MDRaisedButton:
+                            text: "7 dias"
+                            md_bg_color: [0.9, 0.9, 0.9, 1]
+                            theme_text_color: "Custom"
+                            text_color: [0.5, 0.5, 0.5, 1]
+                            size_hint_x: None
+                            width: dp(70)
+                            size_hint_y: None
+                            height: dp(35)
+                        
+                        MDRaisedButton:
+                            text: "30 dias"
+                            md_bg_color: [0.13, 0.45, 0.85, 1]
+                            theme_text_color: "Custom"
+                            text_color: [1, 1, 1, 1]
+                            size_hint_x: None
+                            width: dp(70)
+                            size_hint_y: None
+                            height: dp(35)
+                
+                # Métricas principais
+                MDGridLayout:
+                    cols: 2
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(120)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(10), dp(15), dp(10)]
+                            
+                            MDLabel:
+                                text: "Receita Total"
+                                font_size: dp(14)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDLabel:
+                                text: "R$ 156,789"
+                                font_size: dp(24)
+                                bold: True
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(30)
+                            
+                            MDLabel:
+                                text: "+15% vs período anterior"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                    
+                    MDCard:
+                        elevation: 2
+                        radius: [10, 10, 10, 10]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(10), dp(15), dp(10)]
+                            
+                            MDLabel:
+                                text: "Ingressos Vendidos"
+                                font_size: dp(14)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDLabel:
+                                text: "2,847"
+                                font_size: dp(24)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(30)
+                            
+                            MDLabel:
+                                text: "+8% vs período anterior"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                
+                # Gráfico de vendas (simulado)
+                MDCard:
+                    size_hint_y: None
+                    height: dp(200)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(15), dp(20), dp(15)]
+                        spacing: dp(10)
+                        
+                        MDLabel:
+                            text: "Vendas por Dia"
+                            font_size: dp(16)
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(25)
+                        
+                        # Área do gráfico (simulado com barras)
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(5)
+                            
+                            MDCard:
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                radius: [2, 2, 2, 2]
+                                size_hint_x: None
+                                width: dp(20)
+                            
+                            MDCard:
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                radius: [2, 2, 2, 2]
+                                size_hint_x: None
+                                width: dp(20)
+                            
+                            MDCard:
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                radius: [2, 2, 2, 2]
+                                size_hint_x: None
+                                width: dp(20)
+                            
+                            MDCard:
+                                md_bg_color: [0.2, 0.7, 0.3, 1]
+                                radius: [2, 2, 2, 2]
+                                size_hint_x: None
+                                width: dp(20)
+                            
+                            MDCard:
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                radius: [2, 2, 2, 2]
+                                size_hint_x: None
+                                width: dp(20)
+                
+                # Top ingressos
+                MDCard:
+                    size_hint_y: None
+                    height: dp(200)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(20), dp(15), dp(20), dp(15)]
+                        spacing: dp(10)
+                        
+                        MDLabel:
+                            text: "Ingressos Mais Vendidos"
+                            font_size: dp(16)
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: dp(25)
+                        
+                        # Lista de ingressos
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(8)
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(25)
+                                
+                                MDLabel:
+                                    text: "1. Ingresso Diário"
+                                    font_size: dp(14)
+                                    theme_text_color: "Primary"
+                                
+                                MDLabel:
+                                    text: "1,234 vendas"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_x: None
+                                    width: dp(100)
+                                    halign: "right"
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(25)
+                                
+                                MDLabel:
+                                    text: "2. Ingresso VIP"
+                                    font_size: dp(14)
+                                    theme_text_color: "Primary"
+                                
+                                MDLabel:
+                                    text: "567 vendas"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_x: None
+                                    width: dp(100)
+                                    halign: "right"
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(25)
+                                
+                                MDLabel:
+                                    text: "3. Passe Semanal"
+                                    font_size: dp(14)
+                                    theme_text_color: "Primary"
+                                
+                                MDLabel:
+                                    text: "234 vendas"
+                                    font_size: dp(12)
+                                    theme_text_color: "Secondary"
+                                    size_hint_x: None
+                                    width: dp(100)
+                                    halign: "right"

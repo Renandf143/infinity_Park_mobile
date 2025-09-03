@@ -1,0 +1,747 @@
+<ReservaHotelScreen>:
+    name: "reserva_hotel"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Reservar Hotel"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                spacing: "20dp"
+                adaptive_height: True
+                
+                # Informações do hotel
+                MDCard:
+                    size_hint_y: None
+                    height: "100dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "5dp"
+                        
+                        MDLabel:
+                            id: nome_hotel
+                            text: "Nome do Hotel"
+                            font_size: "18sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDLabel:
+                            id: localizacao_hotel
+                            text: "Localização"
+                            font_size: "14sp"
+                            theme_text_color: "Secondary"
+                            size_hint_y: None
+                            height: "20dp"
+                
+                # Datas da reserva
+                MDCard:
+                    size_hint_y: None
+                    height: "120dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Datas da Estadia"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "15dp"
+                            size_hint_y: None
+                            height: "50dp"
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                size_hint_x: 0.5
+                                
+                                MDLabel:
+                                    text: "Check-in"
+                                    font_size: "12sp"
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: "15dp"
+                                
+                                MDLabel:
+                                    id: data_checkin
+                                    text: "00/00/0000"
+                                    font_size: "16sp"
+                                    bold: True
+                                    theme_text_color: "Primary"
+                                    size_hint_y: None
+                                    height: "25dp"
+                            
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                size_hint_x: 0.5
+                                
+                                MDLabel:
+                                    text: "Check-out"
+                                    font_size: "12sp"
+                                    theme_text_color: "Secondary"
+                                    size_hint_y: None
+                                    height: "15dp"
+                                
+                                MDLabel:
+                                    id: data_checkout
+                                    text: "00/00/0000"
+                                    font_size: "16sp"
+                                    bold: True
+                                    theme_text_color: "Primary"
+                                    size_hint_y: None
+                                    height: "25dp"
+                
+                # Número de hóspedes
+                MDCard:
+                    size_hint_y: None
+                    height: "80dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "15dp"
+                        
+                        MDLabel:
+                            text: "Hóspedes:"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            size_hint_x: 0.5
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_x: 0.5
+                            
+                            MDIconButton:
+                                icon: "minus"
+                                theme_icon_color: "Custom"
+                                icon_color: [0.13, 0.45, 0.85, 1]
+                                on_release: root.alterar_hospedes(-1)
+                            
+                            MDLabel:
+                                id: num_hospedes
+                                text: "2"
+                                font_size: "18sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                                halign: "center"
+                                size_hint_x: 0.3
+                            
+                            MDIconButton:
+                                icon: "plus"
+                                theme_icon_color: "Custom"
+                                icon_color: [0.13, 0.45, 0.85, 1]
+                                on_release: root.alterar_hospedes(1)
+                
+                # Tipos de quartos
+                MDLabel:
+                    text: "Escolha o tipo de quarto:"
+                    font_size: "16sp"
+                    bold: True
+                    theme_text_color: "Primary"
+                    size_hint_y: None
+                    height: "30dp"
+                
+                MDBoxLayout:
+                    id: container_quartos
+                    orientation: "vertical"
+                    spacing: "10dp"
+                    adaptive_height: True
+                
+                # Quarto selecionado
+                MDLabel:
+                    id: quarto_selecionado
+                    text: "Nenhum quarto selecionado"
+                    font_size: "14sp"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: "25dp"
+                
+                # Resumo da reserva
+                MDCard:
+                    size_hint_y: None
+                    height: "150dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [0.95, 0.95, 0.95, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "8dp"
+                        
+                        MDLabel:
+                            text: "Resumo da Reserva"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                id: num_noites
+                                text: "0 noites"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: valor_diarias
+                                text: "R$ 0,00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                text: "Taxa de serviço"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: taxa_servico
+                                text: "R$ 0,00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDSeparator:
+                            height: "1dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "25dp"
+                            
+                            MDLabel:
+                                text: "Total"
+                                font_size: "16sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDLabel:
+                                id: valor_total
+                                text: "R$ 0,00"
+                                font_size: "16sp"
+                                bold: True
+                                color: [0.2, 0.7, 0.3, 1]
+                                halign: "right"
+                
+                # Botão continuar
+                MDRaisedButton:
+                    text: "Continuar para Pagamento"
+                    md_bg_color: [0.13, 0.45, 0.85, 1]
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_y: None
+                    height: "50dp"
+                    on_release: root.finalizar_reserva()
+
+<PagamentoHotelScreen>:
+    name: "pagamento_hotel"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Pagamento da Reserva"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                spacing: "20dp"
+                adaptive_height: True
+                
+                # Resumo da reserva
+                MDCard:
+                    size_hint_y: None
+                    height: "140dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [0.95, 0.95, 0.95, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "8dp"
+                        
+                        MDLabel:
+                            text: "Resumo da Reserva"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDLabel:
+                            id: nome_hotel_resumo
+                            text: "Hotel"
+                            font_size: "14sp"
+                            theme_text_color: "Secondary"
+                            size_hint_y: None
+                            height: "20dp"
+                        
+                        MDLabel:
+                            id: tipo_quarto_resumo
+                            text: "Quarto"
+                            font_size: "14sp"
+                            theme_text_color: "Secondary"
+                            size_hint_y: None
+                            height: "20dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                id: datas_resumo
+                                text: "00/00 - 00/00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: hospedes_resumo
+                                text: "0 hóspedes"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "25dp"
+                            
+                            MDLabel:
+                                text: "Total"
+                                font_size: "16sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDLabel:
+                                id: valor_total_resumo
+                                text: "R$ 0,00"
+                                font_size: "16sp"
+                                bold: True
+                                color: [0.2, 0.7, 0.3, 1]
+                                halign: "right"
+                
+                # Dados do hóspede
+                MDCard:
+                    size_hint_y: None
+                    height: "280dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Dados do Hóspede Principal"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDTextField:
+                            id: nome_hospede
+                            hint_text: "Nome completo"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDTextField:
+                            id: email_hospede
+                            hint_text: "E-mail"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "50dp"
+                            
+                            MDTextField:
+                                id: telefone_hospede
+                                hint_text: "Telefone"
+                                size_hint_x: 0.5
+                            
+                            MDTextField:
+                                id: cpf_hospede
+                                hint_text: "CPF"
+                                required: True
+                                size_hint_x: 0.5
+                
+                # Método de pagamento
+                MDCard:
+                    size_hint_y: None
+                    height: "100dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Método de Pagamento"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "15dp"
+                            size_hint_y: None
+                            height: "40dp"
+                            
+                            MDFlatButton:
+                                id: btn_cartao_hotel
+                                text: "Cartão de Crédito"
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                text_color: [1, 1, 1, 1]
+                                size_hint_x: 0.5
+                                on_release: root.selecionar_metodo("cartao")
+                            
+                            MDFlatButton:
+                                id: btn_pix_hotel
+                                text: "PIX"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: 0.5
+                                on_release: root.selecionar_metodo("pix")
+                
+                # Formulário do cartão
+                MDCard:
+                    id: form_cartao_hotel
+                    size_hint_y: None
+                    height: "220dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Dados do Cartão"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDTextField:
+                            id: numero_cartao_hotel
+                            hint_text: "Número do cartão"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDTextField:
+                            id: nome_cartao_hotel
+                            hint_text: "Nome no cartão"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "50dp"
+                            
+                            MDTextField:
+                                id: data_validade_hotel
+                                hint_text: "MM/AA"
+                                required: True
+                                size_hint_x: 0.5
+                            
+                            MDTextField:
+                                id: cvv_hotel
+                                hint_text: "CVV"
+                                required: True
+                                size_hint_x: 0.5
+                
+                # Botão finalizar
+                MDRaisedButton:
+                    text: "Finalizar Reserva"
+                    md_bg_color: [0.2, 0.7, 0.3, 1]
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_y: None
+                    height: "50dp"
+                    on_release: root.finalizar_pagamento()
+
+<ConfirmacaoReservaScreen>:
+    name: "confirmacao_reserva"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Reserva Confirmada"
+            md_bg_color: [0.2, 0.7, 0.3, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: ["20dp", "40dp", "20dp", "40dp"]
+            spacing: "30dp"
+            
+            # Ícone de sucesso
+            MDIcon:
+                icon: "check-circle"
+                theme_icon_color: "Custom"
+                icon_color: [0.2, 0.7, 0.3, 1]
+                icon_size: "80dp"
+                halign: "center"
+                size_hint_y: None
+                height: "100dp"
+            
+            MDLabel:
+                text: "Reserva confirmada com sucesso!"
+                font_size: "24sp"
+                bold: True
+                theme_text_color: "Primary"
+                halign: "center"
+                size_hint_y: None
+                height: "40dp"
+            
+            # Detalhes da reserva
+            MDCard:
+                size_hint_y: None
+                height: "280dp"
+                elevation: 3
+                radius: [15, 15, 15, 15]
+                md_bg_color: [1, 1, 1, 1]
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: ["25dp", "20dp", "25dp", "20dp"]
+                    spacing: "15dp"
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Código da reserva:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: codigo_reserva
+                            text: "#INF0000000"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Hotel:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.3
+                        
+                        MDLabel:
+                            id: nome_hotel_confirmacao
+                            text: "Hotel"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.7
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Quarto:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.3
+                        
+                        MDLabel:
+                            id: tipo_quarto_confirmacao
+                            text: "Quarto"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.7
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Período:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.3
+                        
+                        MDLabel:
+                            id: datas_confirmacao
+                            text: "00/00 - 00/00"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.7
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Hóspedes:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.3
+                        
+                        MDLabel:
+                            id: hospedes_confirmacao
+                            text: "0"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.7
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Valor total:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: valor_total_confirmacao
+                            text: "R$ 0,00"
+                            font_size: "18sp"
+                            bold: True
+                            color: [0.2, 0.7, 0.3, 1]
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Data da reserva:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: data_reserva
+                            text: "00/00/0000"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Pagamento:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: metodo_pagamento_confirmacao
+                            text: "Cartão"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+            
+            MDLabel:
+                text: "Sua reserva foi confirmada! Apresente este código na recepção do hotel."
+                font_size: "14sp"
+                theme_text_color: "Secondary"
+                text_size: self.width, None
+                halign: "center"
+                size_hint_y: None
+                height: "60dp"
+            
+            # Botão voltar
+            MDRaisedButton:
+                text: "Voltar ao Início"
+                md_bg_color: [0.13, 0.45, 0.85, 1]
+                theme_text_color: "Custom"
+                text_color: [1, 1, 1, 1]
+                size_hint_y: None
+                height: "50dp"
+                on_release: root.voltar_home()

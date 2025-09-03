@@ -1,0 +1,706 @@
+<SelecaoIngressosScreen>:
+    name: "selecao_ingressos"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Selecionar Ingressos"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                id: container_ingressos
+                orientation: "vertical"
+                spacing: "15dp"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                adaptive_height: True
+
+<DetalhesIngressoScreen>:
+    name: "detalhes_ingresso"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Detalhes do Ingresso"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                spacing: "20dp"
+                adaptive_height: True
+                
+                # Imagem do ingresso
+                MDCard:
+                    size_hint_y: None
+                    height: "200dp"
+                    elevation: 3
+                    radius: [15, 15, 15, 15]
+                    
+                    FitImage:
+                        id: imagem_ingresso
+                        source: "assets/images/ingresso_default.png"
+                        radius: [15, 15, 15, 15]
+                
+                # Informações básicas
+                MDCard:
+                    size_hint_y: None
+                    height: "180dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            id: nome_ingresso
+                            text: "Nome do Ingresso"
+                            font_size: "22sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "30dp"
+                        
+                        MDLabel:
+                            id: descricao_ingresso
+                            text: "Descrição do ingresso"
+                            font_size: "14sp"
+                            theme_text_color: "Secondary"
+                            text_size: self.width, None
+                            size_hint_y: None
+                            height: "40dp"
+                        
+                        MDLabel:
+                            id: valor_ingresso
+                            text: "R$ 0,00"
+                            font_size: "24sp"
+                            bold: True
+                            color: [0.2, 0.7, 0.3, 1]
+                            size_hint_y: None
+                            height: "35dp"
+                
+                # Benefícios
+                MDCard:
+                    size_hint_y: None
+                    height: "150dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Benefícios Inclusos"
+                            font_size: "18sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDLabel:
+                            id: beneficios_ingresso
+                            text: "• Benefícios do ingresso"
+                            font_size: "14sp"
+                            theme_text_color: "Secondary"
+                            text_size: self.width, None
+                            size_hint_y: None
+                            height: "100dp"
+                
+                # Seleção de quantidade
+                MDCard:
+                    size_hint_y: None
+                    height: "100dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "15dp"
+                        
+                        MDLabel:
+                            text: "Quantidade:"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            size_hint_x: 0.5
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_x: 0.5
+                            
+                            MDIconButton:
+                                icon: "minus"
+                                theme_icon_color: "Custom"
+                                icon_color: [0.13, 0.45, 0.85, 1]
+                                on_release: root.diminuir_quantidade()
+                            
+                            MDLabel:
+                                id: quantidade_label
+                                text: "1"
+                                font_size: "18sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                                halign: "center"
+                                size_hint_x: 0.3
+                            
+                            MDIconButton:
+                                icon: "plus"
+                                theme_icon_color: "Custom"
+                                icon_color: [0.13, 0.45, 0.85, 1]
+                                on_release: root.aumentar_quantidade()
+                
+                # Resumo do pedido
+                MDCard:
+                    size_hint_y: None
+                    height: "120dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [0.95, 0.95, 0.95, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "8dp"
+                        
+                        MDLabel:
+                            text: "Resumo do Pedido"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                id: resumo_item
+                                text: "Item x 1"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: resumo_valor
+                                text: "R$ 0,00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                text: "Taxa de serviço"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                text: "R$ 10,00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDSeparator:
+                            height: "1dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "25dp"
+                            
+                            MDLabel:
+                                text: "Total"
+                                font_size: "16sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDLabel:
+                                id: total_label
+                                text: "R$ 0,00"
+                                font_size: "16sp"
+                                bold: True
+                                color: [0.2, 0.7, 0.3, 1]
+                                halign: "right"
+                
+                # Botão continuar
+                MDRaisedButton:
+                    text: "Continuar para Pagamento"
+                    md_bg_color: [0.13, 0.45, 0.85, 1]
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_y: None
+                    height: "50dp"
+                    on_release: root.ir_para_pagamento()
+
+<PagamentoIngressoScreen>:
+    name: "pagamento_ingresso"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Pagamento"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                spacing: "20dp"
+                adaptive_height: True
+                
+                # Resumo do pedido
+                MDCard:
+                    size_hint_y: None
+                    height: "100dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [0.95, 0.95, 0.95, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "8dp"
+                        
+                        MDLabel:
+                            text: "Resumo do Pedido"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "20dp"
+                            
+                            MDLabel:
+                                id: resumo_ingresso
+                                text: "Ingresso x 1"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: resumo_valor_ingresso
+                                text: "R$ 0,00"
+                                font_size: "14sp"
+                                theme_text_color: "Secondary"
+                                halign: "right"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: "25dp"
+                            
+                            MDLabel:
+                                text: "Total"
+                                font_size: "16sp"
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDLabel:
+                                id: total_pagamento
+                                text: "R$ 0,00"
+                                font_size: "16sp"
+                                bold: True
+                                color: [0.2, 0.7, 0.3, 1]
+                                halign: "right"
+                
+                # Dados do comprador
+                MDCard:
+                    size_hint_y: None
+                    height: "280dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Dados do Comprador"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDTextField:
+                            id: nome_comprador
+                            hint_text: "Nome completo"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDTextField:
+                            id: email_comprador
+                            hint_text: "E-mail"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "50dp"
+                            
+                            MDTextField:
+                                id: telefone_comprador
+                                hint_text: "Telefone"
+                                size_hint_x: 0.5
+                            
+                            MDTextField:
+                                id: cpf_comprador
+                                hint_text: "CPF"
+                                required: True
+                                size_hint_x: 0.5
+                
+                # Método de pagamento
+                MDCard:
+                    size_hint_y: None
+                    height: "120dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Método de Pagamento"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "40dp"
+                            
+                            MDFlatButton:
+                                id: btn_cartao
+                                text: "Cartão"
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                text_color: [1, 1, 1, 1]
+                                size_hint_x: 0.33
+                                on_release: root.selecionar_metodo("cartao")
+                            
+                            MDFlatButton:
+                                id: btn_carteira
+                                text: "Carteira"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: 0.33
+                                on_release: root.selecionar_metodo("carteira")
+                            
+                            MDFlatButton:
+                                id: btn_pix
+                                text: "PIX"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: 0.33
+                                on_release: root.selecionar_metodo("pix")
+                
+                # Formulário do cartão
+                MDCard:
+                    id: form_cartao
+                    size_hint_y: None
+                    height: "280dp"
+                    elevation: 2
+                    radius: [10, 10, 10, 10]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: ["20dp", "15dp", "20dp", "15dp"]
+                        spacing: "10dp"
+                        
+                        MDLabel:
+                            text: "Dados do Cartão"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "25dp"
+                        
+                        MDTextField:
+                            id: numero_cartao
+                            hint_text: "Número do cartão"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDTextField:
+                            id: nome_cartao
+                            hint_text: "Nome no cartão"
+                            required: True
+                            size_hint_y: None
+                            height: "50dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "50dp"
+                            
+                            MDTextField:
+                                id: data_validade
+                                hint_text: "MM/AA"
+                                required: True
+                                size_hint_x: 0.5
+                            
+                            MDTextField:
+                                id: cvv
+                                hint_text: "CVV"
+                                required: True
+                                size_hint_x: 0.5
+                        
+                        MDLabel:
+                            text: "Parcelamento"
+                            font_size: "14sp"
+                            theme_text_color: "Primary"
+                            size_hint_y: None
+                            height: "20dp"
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            size_hint_y: None
+                            height: "40dp"
+                            
+                            MDFlatButton:
+                                id: btn_avista
+                                text: "À vista"
+                                md_bg_color: [0.13, 0.45, 0.85, 1]
+                                text_color: [1, 1, 1, 1]
+                                size_hint_x: 0.5
+                                on_release: root.selecionar_parcelas(1)
+                            
+                            MDFlatButton:
+                                id: btn_parcelado
+                                text: "2x sem juros"
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                text_color: [0.5, 0.5, 0.5, 1]
+                                size_hint_x: 0.5
+                                on_release: root.selecionar_parcelas(2)
+                
+                # Botão finalizar
+                MDRaisedButton:
+                    text: "Finalizar Pagamento"
+                    md_bg_color: [0.2, 0.7, 0.3, 1]
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_y: None
+                    height: "50dp"
+                    on_release: root.finalizar_pagamento()
+
+<ConfirmacaoCompraScreen>:
+    name: "confirmacao_compra"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Pagamento Realizado"
+            md_bg_color: [0.2, 0.7, 0.3, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: ["20dp", "40dp", "20dp", "40dp"]
+            spacing: "30dp"
+            
+            # Ícone de sucesso
+            MDIcon:
+                icon: "check-circle"
+                theme_icon_color: "Custom"
+                icon_color: [0.2, 0.7, 0.3, 1]
+                icon_size: "80dp"
+                halign: "center"
+                size_hint_y: None
+                height: "100dp"
+            
+            MDLabel:
+                text: "Pagamento realizado com sucesso!"
+                font_size: "24sp"
+                bold: True
+                theme_text_color: "Primary"
+                halign: "center"
+                size_hint_y: None
+                height: "40dp"
+            
+            # Detalhes da compra
+            MDCard:
+                size_hint_y: None
+                height: "200dp"
+                elevation: 3
+                radius: [15, 15, 15, 15]
+                md_bg_color: [1, 1, 1, 1]
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: ["25dp", "20dp", "25dp", "20dp"]
+                    spacing: "15dp"
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Código da compra:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: codigo_compra
+                            text: "#INF0000000"
+                            font_size: "16sp"
+                            bold: True
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Data da compra:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: data_compra
+                            text: "00/00/0000"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Valor total:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: valor_total
+                            text: "R$ 0,00"
+                            font_size: "18sp"
+                            bold: True
+                            color: [0.2, 0.7, 0.3, 1]
+                            halign: "right"
+                            size_hint_x: 0.4
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "30dp"
+                        
+                        MDLabel:
+                            text: "Pagamento:"
+                            font_size: "16sp"
+                            theme_text_color: "Secondary"
+                            size_hint_x: 0.6
+                        
+                        MDLabel:
+                            id: metodo_pagamento
+                            text: "Cartão ••••0000"
+                            font_size: "16sp"
+                            theme_text_color: "Primary"
+                            halign: "right"
+                            size_hint_x: 0.4
+            
+            MDLabel:
+                text: "Seus ingressos foram enviados por e-mail e estão disponíveis na seção 'Meus Ingressos'."
+                font_size: "14sp"
+                theme_text_color: "Secondary"
+                text_size: self.width, None
+                halign: "center"
+                size_hint_y: None
+                height: "60dp"
+            
+            # Botões de ação
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: "15dp"
+                size_hint_y: None
+                height: "50dp"
+                
+                MDFlatButton:
+                    text: "Ver Ingressos"
+                    md_bg_color: [0.9, 0.9, 0.9, 1]
+                    text_color: [0.13, 0.45, 0.85, 1]
+                    size_hint_x: 0.5
+                    on_release: root.ver_ingressos()
+                
+                MDRaisedButton:
+                    text: "Voltar ao Início"
+                    md_bg_color: [0.13, 0.45, 0.85, 1]
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_x: 0.5
+                    on_release: root.voltar_home()
+
+<MeusIngressosScreen>:
+    name: "meus_ingressos"
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        MDTopAppBar:
+            title: "Meus Ingressos"
+            left_action_items: [["arrow-left", lambda x: root.voltar()]]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                id: container_ingressos
+                orientation: "vertical"
+                spacing: "15dp"
+                padding: ["20dp", "20dp", "20dp", "20dp"]
+                adaptive_height: True

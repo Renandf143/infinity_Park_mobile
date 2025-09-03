@@ -1,0 +1,823 @@
+#:kivy 2.0.0
+
+<LoginAdminScreen>:
+    name: "login_admin"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDCard:
+            size_hint_y: None
+            height: dp(120)
+            elevation: 0
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            radius: [0, 0, 0, 0]
+            
+            MDBoxLayout:
+                orientation: "horizontal"
+                padding: [dp(20), dp(20), dp(20), dp(20)]
+                spacing: dp(15)
+                
+                MDIcon:
+                    icon: "infinity"
+                    font_size: dp(40)
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    size_hint_x: None
+                    width: dp(50)
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    
+                    MDLabel:
+                        text: "Painel Administrativo — Infinity Park"
+                        font_size: dp(20)
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        size_hint_y: None
+                        height: dp(30)
+                    
+                    MDLabel:
+                        text: "Sistema de Gerenciamento"
+                        font_size: dp(14)
+                        theme_text_color: "Custom"
+                        text_color: [0.9, 0.9, 0.9, 1]
+                        size_hint_y: None
+                        height: dp(20)
+        
+        # Conteúdo principal
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: [dp(30), dp(40), dp(30), dp(30)]
+            spacing: dp(30)
+            
+            # Card de login
+            MDCard:
+                size_hint_y: None
+                height: dp(450)
+                elevation: 8
+                radius: [20, 20, 20, 20]
+                md_bg_color: [1, 1, 1, 1]
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: [dp(30), dp(30), dp(30), dp(30)]
+                    spacing: dp(25)
+                    
+                    # Logo e título
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(15)
+                        size_hint_y: None
+                        height: dp(120)
+                        
+                        MDCard:
+                            size_hint: None, None
+                            size: dp(80), dp(80)
+                            elevation: 3
+                            radius: [40, 40, 40, 40]
+                            md_bg_color: [0.13, 0.45, 0.85, 1]
+                            pos_hint: {"center_x": 0.5}
+                            
+                            MDIcon:
+                                icon: "infinity"
+                                font_size: dp(40)
+                                theme_text_color: "Custom"
+                                text_color: [1, 1, 1, 1]
+                                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                        
+                        MDLabel:
+                            text: "Acesso Administrativo"
+                            font_size: dp(24)
+                            bold: True
+                            theme_text_color: "Primary"
+                            halign: "center"
+                            size_hint_y: None
+                            height: dp(35)
+                        
+                        MDLabel:
+                            text: "Entre com suas credenciais para acessar o painel"
+                            font_size: dp(14)
+                            theme_text_color: "Secondary"
+                            halign: "center"
+                            size_hint_y: None
+                            height: dp(20)
+                    
+                    # Formulário
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(20)
+                        
+                        # E-mail
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(5)
+                            size_hint_y: None
+                            height: dp(70)
+                            
+                            MDLabel:
+                                text: "E-mail"
+                                font_size: dp(14)
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDTextField:
+                                id: email_admin
+                                hint_text: "seu@email.com"
+                                icon_left: "email"
+                                size_hint_y: None
+                                height: dp(45)
+                                mode: "rectangle"
+                        
+                        # Senha
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(5)
+                            size_hint_y: None
+                            height: dp(70)
+                            
+                            MDLabel:
+                                text: "Senha"
+                                font_size: dp(14)
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDTextField:
+                                id: senha_admin
+                                hint_text: "Sua senha"
+                                icon_left: "lock"
+                                password: True
+                                icon_right: "eye-off"
+                                size_hint_y: None
+                                height: dp(45)
+                                mode: "rectangle"
+                        
+                        # Lembrar-me
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(10)
+                            size_hint_y: None
+                            height: dp(30)
+                            
+                            MDCheckbox:
+                                size_hint_x: None
+                                width: dp(30)
+                                active: False
+                            
+                            MDLabel:
+                                text: "Lembrar-me por 30 dias"
+                                font_size: dp(14)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(30)
+                        
+                        # Botão de login
+                        MDRaisedButton:
+                            text: "Login"
+                            md_bg_color: [0.13, 0.45, 0.85, 1]
+                            theme_text_color: "Custom"
+                            text_color: [1, 1, 1, 1]
+                            size_hint_y: None
+                            height: dp(50)
+                            font_size: dp(16)
+                            on_release: root.fazer_login()
+                    
+                    # Termos
+                    MDLabel:
+                        text: "Ao acessar, você concorda com nossos Termos de Uso e Política de Privacidade"
+                        font_size: dp(12)
+                        theme_text_color: "Secondary"
+                        halign: "center"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: dp(30)
+
+<DashboardAdminScreen>:
+    name: "dashboard_admin"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header com navegação
+        MDTopAppBar:
+            title: "Painel Administrativo"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["menu", lambda x: None]]
+            right_action_items: [["bell", lambda x: None], ["account-circle", lambda x: root.fazer_logout()]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                # Período
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(40)
+                    
+                    MDLabel:
+                        text: "Período:"
+                        font_size: dp(14)
+                        theme_text_color: "Primary"
+                        size_hint_x: None
+                        width: dp(60)
+                    
+                    MDRaisedButton:
+                        text: "Hoje"
+                        md_bg_color: [0.13, 0.45, 0.85, 1]
+                        theme_text_color: "Custom"
+                        text_color: [1, 1, 1, 1]
+                        size_hint_x: None
+                        width: dp(80)
+                        size_hint_y: None
+                        height: dp(35)
+                    
+                    MDRaisedButton:
+                        text: "7d"
+                        md_bg_color: [0.9, 0.9, 0.9, 1]
+                        theme_text_color: "Custom"
+                        text_color: [0.5, 0.5, 0.5, 1]
+                        size_hint_x: None
+                        width: dp(60)
+                        size_hint_y: None
+                        height: dp(35)
+                    
+                    MDRaisedButton:
+                        text: "30d"
+                        md_bg_color: [0.9, 0.9, 0.9, 1]
+                        theme_text_color: "Custom"
+                        text_color: [0.5, 0.5, 0.5, 1]
+                        size_hint_x: None
+                        width: dp(60)
+                        size_hint_y: None
+                        height: dp(35)
+                    
+                    MDIconButton:
+                        icon: "calendar"
+                        theme_text_color: "Custom"
+                        text_color: [0.5, 0.5, 0.5, 1]
+                        size_hint_x: None
+                        width: dp(40)
+                
+                # Cards de estatísticas
+                MDGridLayout:
+                    cols: 2
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: dp(200)
+                    
+                    # Visitantes
+                    MDCard:
+                        elevation: 2
+                        radius: [15, 15, 15, 15]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(15), dp(15), dp(15)]
+                            spacing: dp(5)
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(30)
+                                
+                                MDIcon:
+                                    icon: "account-group"
+                                    font_size: dp(24)
+                                    theme_text_color: "Custom"
+                                    text_color: [0.13, 0.45, 0.85, 1]
+                                    size_hint_x: None
+                                    width: dp(30)
+                                
+                                MDLabel:
+                                    text: "Visitantes"
+                                    font_size: dp(14)
+                                    theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: visitantes_label
+                                text: "1,854"
+                                font_size: dp(28)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(35)
+                            
+                            MDLabel:
+                                text: "+12% vs ontem"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                    
+                    # Vendas do dia
+                    MDCard:
+                        elevation: 2
+                        radius: [15, 15, 15, 15]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(15), dp(15), dp(15)]
+                            spacing: dp(5)
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(30)
+                                
+                                MDIcon:
+                                    icon: "cart"
+                                    font_size: dp(24)
+                                    theme_text_color: "Custom"
+                                    text_color: [0.2, 0.7, 0.3, 1]
+                                    size_hint_x: None
+                                    width: dp(30)
+                                
+                                MDLabel:
+                                    text: "Vendas do dia"
+                                    font_size: dp(14)
+                                    theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: vendas_label
+                                text: "426"
+                                font_size: dp(28)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(35)
+                            
+                            MDLabel:
+                                text: "+8% vs ontem"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                    
+                    # Receita
+                    MDCard:
+                        elevation: 2
+                        radius: [15, 15, 15, 15]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(15), dp(15), dp(15)]
+                            spacing: dp(5)
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(30)
+                                
+                                MDIcon:
+                                    icon: "currency-usd"
+                                    font_size: dp(24)
+                                    theme_text_color: "Custom"
+                                    text_color: [0.8, 0.4, 0.8, 1]
+                                    size_hint_x: None
+                                    width: dp(30)
+                                
+                                MDLabel:
+                                    text: "Receita"
+                                    font_size: dp(14)
+                                    theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: receita_label
+                                text: "R$ 23,4k"
+                                font_size: dp(28)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(35)
+                            
+                            MDLabel:
+                                text: "+5% vs ontem"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                    
+                    # Ocupação
+                    MDCard:
+                        elevation: 2
+                        radius: [15, 15, 15, 15]
+                        md_bg_color: [1, 1, 1, 1]
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            padding: [dp(15), dp(15), dp(15), dp(15)]
+                            spacing: dp(5)
+                            
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: dp(30)
+                                
+                                MDIcon:
+                                    icon: "chart-pie"
+                                    font_size: dp(24)
+                                    theme_text_color: "Custom"
+                                    text_color: [1, 0.6, 0.2, 1]
+                                    size_hint_x: None
+                                    width: dp(30)
+                                
+                                MDLabel:
+                                    text: "Ocupação"
+                                    font_size: dp(14)
+                                    theme_text_color: "Secondary"
+                            
+                            MDLabel:
+                                id: ocupacao_label
+                                text: "72%"
+                                font_size: dp(28)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(35)
+                            
+                            MDLabel:
+                                text: "+3% vs ontem"
+                                font_size: dp(12)
+                                theme_text_color: "Custom"
+                                text_color: [0.2, 0.7, 0.3, 1]
+                                size_hint_y: None
+                                height: dp(15)
+                
+                # Status das Atrações
+                MDCard:
+                    size_hint_y: None
+                    height: dp(200)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(15), dp(15), dp(15)]
+                        spacing: dp(10)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(30)
+                            
+                            MDLabel:
+                                text: "Status das Atrações"
+                                font_size: dp(16)
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDTextButton:
+                                text: "Ver detalhes"
+                                theme_text_color: "Custom"
+                                text_color: [0.13, 0.45, 0.85, 1]
+                                size_hint_x: None
+                                width: dp(100)
+                                on_release: root.navegar_para("gerenciar_atracoes")
+                        
+                        # Gráfico circular simulado
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(20)
+                            
+                            # Círculo simulado
+                            MDCard:
+                                size_hint_x: None
+                                width: dp(100)
+                                radius: [50, 50, 50, 50]
+                                md_bg_color: [0.2, 0.7, 0.3, 1]
+                                
+                                MDLabel:
+                                    text: "72%"
+                                    font_size: dp(18)
+                                    bold: True
+                                    theme_text_color: "Custom"
+                                    text_color: [1, 1, 1, 1]
+                                    halign: "center"
+                            
+                            # Legenda
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                spacing: dp(8)
+                                
+                                MDBoxLayout:
+                                    orientation: "horizontal"
+                                    spacing: dp(8)
+                                    size_hint_y: None
+                                    height: dp(20)
+                                    
+                                    MDCard:
+                                        size_hint_x: None
+                                        width: dp(15)
+                                        md_bg_color: [0.2, 0.7, 0.3, 1]
+                                        radius: [7, 7, 7, 7]
+                                    
+                                    MDLabel:
+                                        text: "Abertas"
+                                        font_size: dp(12)
+                                        theme_text_color: "Primary"
+                                
+                                MDBoxLayout:
+                                    orientation: "horizontal"
+                                    spacing: dp(8)
+                                    size_hint_y: None
+                                    height: dp(20)
+                                    
+                                    MDCard:
+                                        size_hint_x: None
+                                        width: dp(15)
+                                        md_bg_color: [1, 0.3, 0.3, 1]
+                                        radius: [7, 7, 7, 7]
+                                    
+                                    MDLabel:
+                                        text: "Fechadas"
+                                        font_size: dp(12)
+                                        theme_text_color: "Primary"
+                                
+                                MDBoxLayout:
+                                    orientation: "horizontal"
+                                    spacing: dp(8)
+                                    size_hint_y: None
+                                    height: dp(20)
+                                    
+                                    MDCard:
+                                        size_hint_x: None
+                                        width: dp(15)
+                                        md_bg_color: [1, 0.7, 0.2, 1]
+                                        radius: [7, 7, 7, 7]
+                                    
+                                    MDLabel:
+                                        text: "Manutenção"
+                                        font_size: dp(12)
+                                        theme_text_color: "Primary"
+                
+                # Capacidade do Parque
+                MDCard:
+                    size_hint_y: None
+                    height: dp(80)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        padding: [dp(15), dp(15), dp(15), dp(15)]
+                        spacing: dp(15)
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            
+                            MDLabel:
+                                text: "Capacidade do Parque"
+                                font_size: dp(14)
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(20)
+                            
+                            MDLabel:
+                                text: "72%"
+                                font_size: dp(24)
+                                bold: True
+                                theme_text_color: "Primary"
+                                size_hint_y: None
+                                height: dp(30)
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            size_hint_x: None
+                            width: dp(150)
+                            
+                            MDLabel:
+                                text: "Capacidade máxima: 2.500"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                            
+                            # Barra de progresso simulada
+                            MDCard:
+                                size_hint_y: None
+                                height: dp(8)
+                                md_bg_color: [0.9, 0.9, 0.9, 1]
+                                radius: [4, 4, 4, 4]
+                                
+                                MDCard:
+                                    size_hint_x: 0.72
+                                    md_bg_color: [0.13, 0.45, 0.85, 1]
+                                    radius: [4, 4, 4, 4]
+                            
+                            MDLabel:
+                                text: "1.800 visitantes no parque"
+                                font_size: dp(12)
+                                theme_text_color: "Secondary"
+                                size_hint_y: None
+                                height: dp(15)
+                
+                # Atividades Recentes
+                MDCard:
+                    size_hint_y: None
+                    height: dp(250)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(15), dp(15), dp(15)]
+                        spacing: dp(10)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(30)
+                            
+                            MDLabel:
+                                text: "Atividades Recentes"
+                                font_size: dp(16)
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDTextButton:
+                                text: "Ver todas"
+                                theme_text_color: "Custom"
+                                text_color: [0.13, 0.45, 0.85, 1]
+                                size_hint_x: None
+                                width: dp(80)
+                        
+                        MDScrollView:
+                            
+                            MDBoxLayout:
+                                id: container_atividades
+                                orientation: "vertical"
+                                spacing: dp(5)
+                                size_hint_y: None
+                                height: self.minimum_height
+                
+                # Gráficos Avançados
+                MDLabel:
+                    text: "📊 Analytics Avançados"
+                    font_size: dp(18)
+                    bold: True
+                    theme_text_color: "Primary"
+                    size_hint_y: None
+                    height: dp(40)
+                
+                MDBoxLayout:
+                    id: container_graficos
+                    orientation: "vertical"
+                    spacing: dp(15)
+                    size_hint_y: None
+                    height: self.minimum_height
+                
+                # Alertas
+                MDCard:
+                    size_hint_y: None
+                    height: dp(200)
+                    elevation: 2
+                    radius: [15, 15, 15, 15]
+                    md_bg_color: [1, 1, 1, 1]
+                    
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        padding: [dp(15), dp(15), dp(15), dp(15)]
+                        spacing: dp(10)
+                        
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            size_hint_y: None
+                            height: dp(30)
+                            
+                            MDLabel:
+                                text: "Alertas"
+                                font_size: dp(16)
+                                bold: True
+                                theme_text_color: "Primary"
+                            
+                            MDCard:
+                                size_hint_x: None
+                                width: dp(25)
+                                md_bg_color: [1, 0.3, 0.3, 1]
+                                radius: [12, 12, 12, 12]
+                                
+                                MDLabel:
+                                    text: "2"
+                                    font_size: dp(12)
+                                    bold: True
+                                    theme_text_color: "Custom"
+                                    text_color: [1, 1, 1, 1]
+                                    halign: "center"
+                            
+                            MDTextButton:
+                                text: "Marcar todos como lidos"
+                                theme_text_color: "Custom"
+                                text_color: [0.13, 0.45, 0.85, 1]
+                                size_hint_x: None
+                                width: dp(150)
+                        
+                        MDScrollView:
+                            
+                            MDBoxLayout:
+                                id: container_alertas
+                                orientation: "vertical"
+                                spacing: dp(8)
+                                size_hint_y: None
+                                height: self.minimum_height
+        
+        # Navegação inferior
+        MDCard:
+            size_hint_y: None
+            height: dp(70)
+            elevation: 8
+            radius: [0, 0, 0, 0]
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            
+            MDBoxLayout:
+                orientation: "horizontal"
+                padding: [dp(10), dp(10), dp(10), dp(10)]
+                
+                MDIconButton:
+                    icon: "view-dashboard"
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    on_release: root.navegar_para("dashboard_admin")
+                
+                MDIconButton:
+                    icon: "ticket"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                    on_release: root.navegar_para("gerenciar_ingressos")
+                
+                MDIconButton:
+                    icon: "account-group"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                    on_release: root.navegar_para("gerenciar_usuarios")
+                
+                MDIconButton:
+                    icon: "plus-circle"
+                    theme_text_color: "Custom"
+                    text_color: [1, 1, 1, 1]
+                    md_bg_color: [1, 0.6, 0.2, 1]
+                    on_release: root.abrir_submenu()
+                
+                MDIconButton:
+                    icon: "cog"
+                    theme_text_color: "Custom"
+                    text_color: [0.7, 0.7, 0.7, 1]
+                    on_release: root.navegar_para("configuracoes")
+
+<GerenciarAtracoes>:
+    name: "gerenciar_atracoes"
+    md_bg_color: [0.95, 0.95, 0.95, 1]
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        
+        # Header
+        MDTopAppBar:
+            title: "Gerenciar Atrações"
+            md_bg_color: [0.13, 0.45, 0.85, 1]
+            specific_text_color: [1, 1, 1, 1]
+            left_action_items: [["arrow-left", lambda x: root.voltar_dashboard()]]
+            right_action_items: [["plus", lambda x: None]]
+        
+        MDScrollView:
+            
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: [dp(15), dp(15), dp(15), dp(15)]
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDBoxLayout:
+                    id: container_atracoes
+                    orientation: "vertical"
+                    spacing: dp(10)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+ScreenManager:
+    LoginAdminScreen:
+    DashboardAdminScreen:
+    GerenciarAtracoes:
